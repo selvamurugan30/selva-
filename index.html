@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>PGP Library</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1, h2 { text-align: center; }
+    #searchDept {
+      width: 100%; padding: 10px; margin: 10px 0;
+      font-size: 16px; border: 1px solid #ccc; border-radius: 5px;
+    }
+    .department-list a {
+      display: block;
+      color: blue;
+      text-decoration: underline;
+      font-size: 18px;
+      margin: 6px 0;
+    }
+    .credit {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      background: #2ecc71;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <h1>PGP COLLEGE OF ARTS AND SCIENCE NAMAKKAL</h1>
+  <h2>MELVIL DEWEY Main Library</h2>
+
+  <input type="text" id="searchDept" placeholder="Search Department...">
+  <div class="department-list" id="deptList"></div>
+
+  <div class="credit">✔ Created by<br>B.Sc CS Batch 2023–2026<br>𝕾𝖊𝖑𝖛𝖆 𝕾𝖘𝖒</div>
+
+  <script>
+    // ✅ All department names
+    const departments = [
+      "COMPUTER SCIENCE",
+      "TAMIL",
+      "ENGLISH",
+      "PHYSICS",
+      "CHEMISTRY",
+      "MATHEMATICS",
+      "BIOCHEMISTRY",
+      "MANAGEMENT",
+      "MICROBIOLOGY",
+      "COMMERCE",
+      "BIOTECHNOLOGY",
+      "HOTEL MANAGEMENT",
+      "FOOD PROCESSING",
+      "GENERAL",
+      "BIOLOGY",
+      "MBA",
+      "HINDI"
+    ];
+
+    const deptListDiv = document.getElementById('deptList');
+
+    function renderDepartments(filter="") {
+      deptListDiv.innerHTML = "";
+      departments
+        .filter(d => d.toLowerCase().includes(filter.toLowerCase()))
+        .forEach(dept => {
+          const link = document.createElement('a');
+          link.textContent = dept;
+          link.href = `books.html?dept=${encodeURIComponent(dept)}`;
+          deptListDiv.appendChild(link);
+        });
+    }
+
+    document.getElementById('searchDept').addEventListener('input', e => {
+      renderDepartments(e.target.value);
+    });
+
+    renderDepartments();
+  </script>
+</body>
+</html>
